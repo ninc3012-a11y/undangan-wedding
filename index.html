@@ -847,8 +847,13 @@
         }
 
         #gallery-modal {
-            position: fixed;
-            inset: 0;
+            position: fixed !important;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100vw;
+            height: 100vh;
             background: radial-gradient(circle at center, rgba(12, 10, 8, 0.72), rgba(10, 8, 7, 0.92));
             display: flex;
             justify-content: center;
@@ -858,6 +863,7 @@
             transition: opacity 0.3s ease, visibility 0.3s ease;
             z-index: 10000;
             padding: 24px;
+            overflow: hidden;
         }
 
         .modal-nav {
@@ -914,6 +920,14 @@
             box-shadow: 0 34px 120px rgba(0,0,0,0.35);
             border: 1px solid rgba(212, 160, 95, 0.18);
             backdrop-filter: blur(14px);
+            transform: translateY(20px) scale(0.96);
+            opacity: 0;
+            transition: transform 0.32s ease, opacity 0.32s ease;
+        }
+
+        #gallery-modal.open .modal-content {
+            transform: translateY(0) scale(1);
+            opacity: 1;
         }
 
         .modal-body {
@@ -953,22 +967,6 @@
             box-shadow: 0 8px 20px rgba(0,0,0,0.12);
         }
 
-        #gallery-modal .modal-caption {
-            width: 100%;
-            padding: 18px 20px 24px;
-            font-size: 0.95rem;
-            color: rgba(255,255,255,0.95);
-            text-align: center;
-            background: rgba(0,0,0,0.18);
-            border-radius: 0 0 24px 24px;
-            border-top: 1px solid rgba(255,255,255,0.08);
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            backdrop-filter: blur(10px);
-            text-shadow: 0 2px 10px rgba(0,0,0,0.35);
-        }
 
         .modal-close {
             transition: transform 0.2s ease, background 0.2s ease;
@@ -1259,23 +1257,12 @@
             <div class="section-divider"></div>
             <div class="gallery-grid">
                 <!-- 🔴 GANTI: 6 File Foto dokumentasi / prewedding kalian berdua di bawah -->
-                    <div class="gallery-item" role="button" tabindex="0" onclick="openGalleryImage(0)" onkeydown="if(event.key==='Enter'||event.key===' ') openGalleryImage(0)"><img src="assets/dua.JPG" alt="Prewedding Rana & Dinda 1"></div>
-                <div class="gallery-item" role="button" tabindex="0" onclick="openGalleryImage(1)" onkeydown="if(event.key==='Enter'||event.key===' ') openGalleryImage(1)"><img src="assets/lima.JPG" alt="Prewedding Rana & Dinda 2"></div>
-                <div class="gallery-item" role="button" tabindex="0" onclick="openGalleryImage(2)" onkeydown="if(event.key==='Enter'||event.key===' ') openGalleryImage(2)"><img src="assets/tiga.JPG" alt="Prewedding Rana & Dinda 3"></div>
-                <div class="gallery-item" role="button" tabindex="0" onclick="openGalleryImage(3)" onkeydown="if(event.key==='Enter'||event.key===' ') openGalleryImage(3)"><img src="assets/sembilan.jpeg" alt="Prewedding Rana & Dinda 4"></div>
-                <div class="gallery-item" role="button" tabindex="0" onclick="openGalleryImage(4)" onkeydown="if(event.key==='Enter'||event.key===' ') openGalleryImage(4)"><img src="assets/duabelas.jpeg" alt="Prewedding Rana & Dinda 5"></div>
-                <div class="gallery-item" role="button" tabindex="0" onclick="openGalleryImage(5)" onkeydown="if(event.key==='Enter'||event.key===' ') openGalleryImage(5)"><img src="assets/enambelas.jpeg" alt="Prewedding Rana & Dinda 6"></div>
-            </div>
-            <div id="gallery-modal" onclick="closeGalleryModal(event)" role="dialog" aria-modal="true" aria-label="Galeri Foto">
-                <div class="modal-content">
-                    <button class="modal-close" type="button" onclick="closeGalleryModal(event)">&times;</button>
-                    <button class="modal-nav modal-prev" type="button" onclick="prevGalleryImage(event)">&#10094;</button>
-                    <div class="modal-body">
-                        <img id="gallery-modal-img" src="" alt="Foto"> 
-                        <div class="modal-caption" id="gallery-modal-caption"></div>
-                    </div>
-                    <button class="modal-nav modal-next" type="button" onclick="nextGalleryImage(event)">&#10095;</button>
-                </div>
+                    <div class="gallery-item" role="button" tabindex="0" onclick="openGalleryImage(0)" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openGalleryImage(0); }"><img src="assets/dua.JPG" alt="Prewedding Rana & Dinda 1"></div>
+                <div class="gallery-item" role="button" tabindex="0" onclick="openGalleryImage(1)" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openGalleryImage(1); }"><img src="assets/lima.JPG" alt="Prewedding Rana & Dinda 2"></div>
+                <div class="gallery-item" role="button" tabindex="0" onclick="openGalleryImage(2)" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openGalleryImage(2); }"><img src="assets/tiga.JPG" alt="Prewedding Rana & Dinda 3"></div>
+                <div class="gallery-item" role="button" tabindex="0" onclick="openGalleryImage(3)" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openGalleryImage(3); }"><img src="assets/sembilan.jpeg" alt="Prewedding Rana & Dinda 4"></div>
+                <div class="gallery-item" role="button" tabindex="0" onclick="openGalleryImage(4)" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openGalleryImage(4); }"><img src="assets/duabelas.jpeg" alt="Prewedding Rana & Dinda 5"></div>
+                <div class="gallery-item" role="button" tabindex="0" onclick="openGalleryImage(5)" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openGalleryImage(5); }"><img src="assets/enambelas.jpeg" alt="Prewedding Rana & Dinda 6"></div>
             </div>
         </section>
 
@@ -1334,6 +1321,17 @@
             </div>
         </section>
 
+    </div>
+
+    <div id="gallery-modal" onclick="closeGalleryModal(event)" role="dialog" aria-modal="true" aria-label="Galeri Foto">
+        <div class="modal-content">
+            <button class="modal-close" type="button" onclick="closeGalleryModal(event)">&times;</button>
+            <button class="modal-nav modal-prev" type="button" onclick="prevGalleryImage(event)">&#10094;</button>
+            <div class="modal-body">
+                <img id="gallery-modal-img" src="" alt="Foto">
+            </div>
+            <button class="modal-nav modal-next" type="button" onclick="nextGalleryImage(event)">&#10095;</button>
+        </div>
     </div>
 
     <!-- LOGO TOMBOL MUSIK -->
@@ -1479,18 +1477,40 @@
         ];
         let currentGalleryIndex = 0;
         let touchStartX = 0;
+        let scrollPosition = 0;
+
+        function lockBodyScroll() {
+            scrollPosition = window.pageYOffset || document.documentElement.scrollTop || 0;
+            document.body.style.position = 'fixed';
+            document.body.style.top = `-${scrollPosition}px`;
+            document.body.style.left = '0';
+            document.body.style.right = '0';
+            document.body.style.width = '100%';
+            document.body.style.overflow = 'hidden';
+            document.body.style.touchAction = 'none';
+        }
+
+        function unlockBodyScroll() {
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.left = '';
+            document.body.style.right = '';
+            document.body.style.width = '';
+            document.body.style.overflow = '';
+            document.body.style.touchAction = '';
+            window.scrollTo(0, scrollPosition);
+        }
 
         function openGalleryImage(index) {
             const modal = document.getElementById('gallery-modal');
             const modalImg = document.getElementById('gallery-modal-img');
-            const modalCaption = document.getElementById('gallery-modal-caption');
-            if (!modal || !modalImg || !modalCaption) return;
+            if (!modal || !modalImg) return;
             currentGalleryIndex = Math.max(0, Math.min(index, galleryImages.length - 1));
             const image = galleryImages[currentGalleryIndex];
             modalImg.src = image.src;
             modalImg.alt = image.caption || 'Galeri Foto';
-            modalCaption.textContent = image.caption || '';
             modal.classList.add('open');
+            lockBodyScroll();
         }
 
         function prevGalleryImage(event) {
@@ -1507,6 +1527,7 @@
             if (event.target.id === 'gallery-modal' || event.target.classList.contains('modal-close')) {
                 const modal = document.getElementById('gallery-modal');
                 if (modal) modal.classList.remove('open');
+                unlockBodyScroll();
             }
         }
 
