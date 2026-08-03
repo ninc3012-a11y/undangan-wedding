@@ -517,6 +517,70 @@
             margin: 0 auto 35px;
         }
 
+        /* ACARA HANGING DECORATION */
+        .acara-hanger {
+            display: block;
+            margin: 12px auto 22px;
+            width: 86px;
+            height: auto;
+            opacity: 0.98;
+            pointer-events: none;
+            filter: drop-shadow(0 8px 20px rgba(0,0,0,0.16));
+        }
+        .acara-hanger svg { width: 86px; height: auto; display: block; }
+
+        /* ACARA SLIDER */
+        .acara-slider {
+            position: relative;
+            max-width: 720px;
+            margin: 0 auto 18px;
+            overflow: visible;
+        }
+        .acara-track {
+            display: flex;
+            gap: 18px;
+            overflow: hidden;
+            scroll-behavior: smooth;
+        }
+        .acara-slide {
+            min-width: 100%;
+            flex: 0 0 100%;
+            box-sizing: border-box;
+            position: relative;
+            padding: 0 10px;
+        }
+        .acara-slide .card-acara { margin: 0 auto; max-width: 640px; }
+
+        .acara-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.92);
+            border: 1px solid rgba(93,71,55,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+            z-index: 5;
+        }
+        .acara-prev { left: 8px; }
+        .acara-next { right: 8px; }
+        .acara-arrow:disabled { opacity: 0.4; cursor: default; }
+
+        .slide-deco {
+            position: absolute;
+            top: -14px;
+            right: -18px;
+            width: 92px;
+            pointer-events: none;
+            opacity: 0.95;
+            transform: rotate(-6deg);
+        }
+
         /* 2. MEMPELAI SECTION */
         .quran-quote {
             font-family: 'Cormorant Garamond', serif;
@@ -1130,23 +1194,63 @@
         <section id="acara">
             <h2 class="section-title">Rangkaian Acara</h2>
             <div class="section-divider"></div>
+            <div class="acara-hanger" aria-hidden="true">
+                <svg viewBox="0 0 86 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+                    <line x1="43" y1="0" x2="43" y2="54" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                    <g transform="translate(14,54)">
+                        <circle cx="29" cy="29" r="18" fill="#ffffff" stroke="#d4af37" stroke-width="2"/>
+                        <circle cx="29" cy="29" r="6" fill="#d4af37"/>
+                        <circle cx="29" cy="9" r="4" fill="#d4af37"/>
+                        <circle cx="29" cy="49" r="4" fill="#d4af37"/>
+                        <circle cx="9" cy="29" r="4" fill="#d4af37"/>
+                        <circle cx="49" cy="29" r="4" fill="#d4af37"/>
+                    </g>
+                </svg>
+            </div>
             <p class="acara-intro">Berikut rangkaian acara yang insya Allah akan dilaksanakan dengan penuh kebahagiaan dan doa restu.</p>
-            <div class="acara-list">
-                <!-- Akad Nikah -->
-                <div class="card-acara">
-                    <h3>Akad Nikah</h3>
-                    <p><strong>Sabtu, 8 Agustus 2026</strong><br>
-                    Pukul 19.30 WITA - Selesai<br>
-                    Desa Kima Bajo Jaga II</p>
-                </div>
 
-                <!-- Resepsi -->
-                <div class="card-acara">
-                    <h3>Resepsi</h3>
-                    <p><strong>Minggu, 9 Agustus 2026</strong><br>
-                    Pukul 10.00 WITA - 14.00<br>
-                    Desa Kima Bajo Jaga II</p>
+            <div class="acara-slider" aria-roledescription="carousel">
+                <button class="acara-arrow acara-prev" aria-label="Sebelumnya">&#10094;</button>
+                <div class="acara-track" id="acara-track">
+                    <div class="acara-slide">
+                        <div class="card-acara">
+                            <h3>Akad Nikah</h3>
+                            <p><strong>Sabtu, 8 Agustus 2026</strong><br>
+                            Pukul 19.30 WITA - Selesai<br>
+                            Desa Kima Bajo Jaga II</p>
+                        </div>
+                        <div class="slide-deco" aria-hidden="true">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 60 C25 10, 75 10, 90 60 C75 80, 25 80, 10 60 Z" fill="#fff" stroke="#d4af37" stroke-width="2" opacity="0.98"/>
+                                <g fill="#d4af37">
+                                    <circle cx="30" cy="50" r="3"/>
+                                    <circle cx="50" cy="36" r="3"/>
+                                    <circle cx="68" cy="50" r="3"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="acara-slide">
+                        <div class="card-acara">
+                            <h3>Resepsi</h3>
+                            <p><strong>Minggu, 9 Agustus 2026</strong><br>
+                            Pukul 10.00 WITA - 14.00<br>
+                            Desa Kima Bajo Jaga II</p>
+                        </div>
+                        <div class="slide-deco" aria-hidden="true">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M10 60 C25 10, 75 10, 90 60 C75 80, 25 80, 10 60 Z" fill="#fff" stroke="#d4af37" stroke-width="2" opacity="0.98"/>
+                                <g fill="#d4af37">
+                                    <circle cx="30" cy="50" r="3"/>
+                                    <circle cx="50" cy="36" r="3"/>
+                                    <circle cx="68" cy="50" r="3"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
                 </div>
+                <button class="acara-arrow acara-next" aria-label="Selanjutnya">&#10095;</button>
             </div>
         </section>
 
@@ -1452,11 +1556,52 @@
             document.addEventListener('keydown', galleryKeyboardNavigation);
         }
 
+        /* ACARA SLIDER JS */
+        function initAcaraSlider() {
+            const track = document.getElementById('acara-track');
+            if (!track) return;
+            const slides = Array.from(track.querySelectorAll('.acara-slide'));
+            const prev = document.querySelector('.acara-prev');
+            const next = document.querySelector('.acara-next');
+            let index = 0;
+            track.style.transition = 'transform 0.45s ease';
+
+            function update() {
+                track.style.transform = `translateX(-${index * 100}%)`;
+                if (prev) prev.disabled = index === 0;
+                if (next) next.disabled = index === slides.length - 1;
+            }
+
+            if (prev) prev.addEventListener('click', function() { index = Math.max(0, index - 1); update(); });
+            if (next) next.addEventListener('click', function() { index = Math.min(slides.length - 1, index + 1); update(); });
+
+            // keyboard
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowLeft') { index = Math.max(0, index - 1); update(); }
+                if (e.key === 'ArrowRight') { index = Math.min(slides.length - 1, index + 1); update(); }
+            });
+
+            // simple swipe for slider
+            let startX = 0;
+            track.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, { passive: true });
+            track.addEventListener('touchend', function(e){
+                const dx = e.changedTouches[0].clientX - startX;
+                if (Math.abs(dx) > 50) {
+                    if (dx > 0) index = Math.max(0, index - 1);
+                    else index = Math.min(slides.length - 1, index + 1);
+                    update();
+                }
+            }, { passive: true });
+
+            update();
+        }
+
         // Manual guest editing removed; destination only comes from URL.
 
         window.addEventListener('DOMContentLoaded', function() {
             initGuestDestination();
             initGallerySwipe();
+            initAcaraSlider();
         });
 
         const countdownInterval = setInterval(function() {
