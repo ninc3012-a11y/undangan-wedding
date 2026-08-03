@@ -540,7 +540,7 @@
         }
         .acara-track {
             display: flex;
-            gap: 18px;
+            gap: 0; /* remove gap so translateX aligns slides correctly */
             overflow: hidden;
             scroll-behavior: smooth;
         }
@@ -549,7 +549,7 @@
             flex: 0 0 100%;
             box-sizing: border-box;
             position: relative;
-            padding: 0 10px;
+            padding: 0 12px; /* small internal padding for spacing */
         }
         .acara-slide .card-acara { margin: 0 auto; max-width: 640px; }
 
