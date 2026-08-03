@@ -531,58 +531,23 @@
         }
         .acara-hanger svg { width: 86px; height: auto; display: block; }
 
-        /* ACARA SLIDER */
-        .acara-slider {
-            position: relative;
+        .acara-list {
+            display: grid;
+            gap: 20px;
             max-width: 720px;
             margin: 0 auto 18px;
-            overflow: visible;
+            text-align: left;
         }
-        .acara-track {
-            display: flex;
-            gap: 0; /* remove gap so translateX aligns slides correctly */
-            overflow: hidden;
-            scroll-behavior: smooth;
-        }
-        .acara-slide {
-            min-width: 100%;
-            flex: 0 0 100%;
-            box-sizing: border-box;
+
+        .card-acara {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(212, 160, 95, 0.18);
+            padding: 30px 24px 28px 78px;
+            border-radius: 24px;
+            margin-bottom: 0;
+            box-shadow: 0 24px 50px rgba(93, 71, 55, 0.08);
             position: relative;
-            padding: 0 12px; /* small internal padding for spacing */
-        }
-        .acara-slide .card-acara { margin: 0 auto; max-width: 640px; }
-
-        .acara-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.92);
-            border: 1px solid rgba(93,71,55,0.08);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
-            z-index: 30; /* raise above ornaments */
-        }
-        .acara-prev { left: 20px; }
-        .acara-next { right: 20px; }
-        .acara-arrow:disabled { opacity: 0.4; cursor: default; }
-
-        .slide-deco {
-            position: absolute;
-            top: -8px;
-            right: -12px;
-            width: 64px; /* smaller ornament */
-            pointer-events: none;
-            opacity: 0.98;
-            transform: rotate(-6deg);
-            filter: drop-shadow(0 6px 14px rgba(0,0,0,0.10));
-            animation: slideFloat 4.6s ease-in-out infinite;
+            overflow: hidden;
         }
 
         /* 2. MEMPELAI SECTION */
@@ -891,16 +856,21 @@
             pointer-events: none;
         }
 
+        .gallery-item:hover::after {
+            border-color: rgba(212, 160, 95, 0.85);
+            box-shadow: 0 0 0 2px rgba(212, 160, 95, 0.16);
+        }
+
         #gallery-modal {
             position: fixed;
             inset: 0;
-            background: rgba(22, 18, 14, 0.75);
+            background: rgba(12, 10, 8, 0.85);
             display: flex;
             justify-content: center;
             align-items: center;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.25s ease, visibility 0.25s ease;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
             z-index: 10000;
             padding: 24px;
         }
@@ -909,11 +879,11 @@
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            width: 42px;
-            height: 42px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
-            border: 1px solid rgba(93, 71, 55, 0.15);
-            background: rgba(255,255,255,0.92);
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.96);
             color: #5d4233;
             font-size: 1.4rem;
             display: flex;
@@ -921,25 +891,28 @@
             align-items: center;
             cursor: pointer;
             z-index: 2;
-            box-shadow: 0 10px 22px rgba(0,0,0,0.14);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+            transition: transform 0.2s ease, background 0.2s ease;
         }
 
         .modal-prev {
-            left: 16px;
+            left: 18px;
         }
 
         .modal-next {
-            right: 16px;
+            right: 18px;
         }
 
         .modal-content {
             position: relative;
-            max-width: 95%;
-            max-height: 90%;
-            border-radius: 24px;
+            width: min(1060px, calc(100vw - 48px));
+            max-height: min(720px, calc(100vh - 48px));
+            border-radius: 28px;
             overflow: hidden;
-            background: rgba(255,255,255,0.95);
-            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            background: rgba(255,255,255,0.98);
+            box-shadow: 0 34px 120px rgba(0,0,0,0.35);
+            border: 1px solid rgba(212, 160, 95, 0.18);
+            backdrop-filter: blur(14px);
         }
 
         #gallery-modal.open {
@@ -949,21 +922,32 @@
 
         #gallery-modal .modal-content {
             position: relative;
-            max-width: 95%;
-            max-height: 90%;
-            border-radius: 24px;
+            width: min(1060px, calc(100vw - 48px));
+            max-height: min(720px, calc(100vh - 48px));
+            border-radius: 28px;
             overflow: hidden;
-            background: rgba(255,255,255,0.95);
-            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            background: rgba(255,255,255,0.98);
+            box-shadow: 0 34px 120px rgba(0,0,0,0.35);
+            border: 1px solid rgba(212, 160, 95, 0.18);
+            backdrop-filter: blur(14px);
+        }
+
+        .modal-body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 24px;
         }
 
         #gallery-modal img {
             display: block;
             width: 100%;
-            height: auto;
-            max-height: 90vh;
+            max-height: 620px;
             object-fit: contain;
             background: #111;
+            border-radius: 20px;
         }
 
         #gallery-modal .modal-close {
@@ -985,11 +969,38 @@
         }
 
         #gallery-modal .modal-caption {
+            width: 100%;
             padding: 14px 18px;
             font-size: 0.95rem;
             color: #4a362a;
             text-align: center;
-            background: rgba(255,255,255,0.96);
+            background: rgba(255,255,255,0.92);
+            border-top: 1px solid rgba(212, 160, 95, 0.18);
+        }
+
+        .modal-close {
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .modal-close:hover,
+        .modal-nav:hover {
+            transform: translateY(-1px);
+            background: rgba(255,255,255,1);
+        }
+
+        @media (max-width: 820px) {
+            .modal-content {
+                width: calc(100vw - 32px);
+                max-height: calc(100vh - 32px);
+            }
+            .modal-nav {
+                width: 42px;
+                height: 42px;
+            }
+            .modal-body {
+                padding: 18px;
+                gap: 12px;
+            }
         }
 
         /* 6. RSVP / UCAPAN SECTION */
@@ -1163,7 +1174,9 @@
             <div class="hero-deco left"></div>
             <div class="hero-deco right"></div>
             <p class="hero-sub">We are getting married</p>
-            <h2 class="hero-title">Rana & Dinda</h2>
+            <h2 class="hero-title">Rana</h2>
+            <h2 class="hero-title">&</h2>
+            <h2 class="hero-title">Dinda</h2>
             <p class="hero-date">08 - 09 Agustus 2026 <span class="hero-label">- Save the Date -</span></p>
             <div class="hero-countdown countdown-container">
                 <div class="countdown-item"><span id="days">00</span><label>Hari</label></div>
@@ -1219,48 +1232,19 @@
             </div>
             <p class="acara-intro">Berikut rangkaian acara yang insya Allah akan dilaksanakan dengan penuh kebahagiaan dan doa restu.</p>
 
-            <div class="acara-slider" aria-roledescription="carousel">
-                <button class="acara-arrow acara-prev" aria-label="Sebelumnya">&#10094;</button>
-                <div class="acara-track" id="acara-track">
-                    <div class="acara-slide">
-                        <div class="card-acara">
-                            <h3>Akad Nikah</h3>
-                            <p><strong>Sabtu, 8 Agustus 2026</strong><br>
-                            Pukul 19.30 WITA - Selesai<br>
-                            Desa Kima Bajo Jaga II</p>
-                        </div>
-                        <div class="slide-deco" aria-hidden="true">
-                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M10 60 C25 10, 75 10, 90 60 C75 80, 25 80, 10 60 Z" fill="#fff" stroke="#d4af37" stroke-width="2" opacity="0.98"/>
-                                <g fill="#d4af37">
-                                    <circle cx="30" cy="50" r="3"/>
-                                    <circle cx="50" cy="36" r="3"/>
-                                    <circle cx="68" cy="50" r="3"/>
-                                </g>
-                            </svg>
-                        </div>
-                    </div>
-
-                    <div class="acara-slide">
-                        <div class="card-acara">
-                            <h3>Resepsi</h3>
-                            <p><strong>Minggu, 9 Agustus 2026</strong><br>
-                            Pukul 10.00 WITA - 14.00<br>
-                            Desa Kima Bajo Jaga II</p>
-                        </div>
-                        <div class="slide-deco" aria-hidden="true">
-                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M10 60 C25 10, 75 10, 90 60 C75 80, 25 80, 10 60 Z" fill="#fff" stroke="#d4af37" stroke-width="2" opacity="0.98"/>
-                                <g fill="#d4af37">
-                                    <circle cx="30" cy="50" r="3"/>
-                                    <circle cx="50" cy="36" r="3"/>
-                                    <circle cx="68" cy="50" r="3"/>
-                                </g>
-                            </svg>
-                        </div>
-                    </div>
+            <div class="acara-list">
+                <div class="card-acara">
+                    <h3>Akad Nikah</h3>
+                    <p><strong>Sabtu, 8 Agustus 2026</strong><br>
+                    Pukul 19.30 WITA - Selesai<br>
+                    Desa Kima Bajo Jaga II</p>
                 </div>
-                <button class="acara-arrow acara-next" aria-label="Selanjutnya">&#10095;</button>
+                <div class="card-acara">
+                    <h3>Resepsi</h3>
+                    <p><strong>Minggu, 9 Agustus 2026</strong><br>
+                    Pukul 10.00 WITA - 14.00<br>
+                    Desa Kima Bajo Jaga II</p>
+                </div>
             </div>
         </section>
 
@@ -1294,9 +1278,11 @@
                 <div class="modal-content">
                     <button class="modal-close" type="button" onclick="closeGalleryModal(event)">&times;</button>
                     <button class="modal-nav modal-prev" type="button" onclick="prevGalleryImage(event)">&#10094;</button>
-                    <img id="gallery-modal-img" src="" alt="Foto"> 
+                    <div class="modal-body">
+                        <img id="gallery-modal-img" src="" alt="Foto"> 
+                        <div class="modal-caption" id="gallery-modal-caption"></div>
+                    </div>
                     <button class="modal-nav modal-next" type="button" onclick="nextGalleryImage(event)">&#10095;</button>
-                    <div class="modal-caption" id="gallery-modal-caption"></div>
                 </div>
             </div>
         </section>
@@ -1566,52 +1552,11 @@
             document.addEventListener('keydown', galleryKeyboardNavigation);
         }
 
-        /* ACARA SLIDER JS */
-        function initAcaraSlider() {
-            const track = document.getElementById('acara-track');
-            if (!track) return;
-            const slides = Array.from(track.querySelectorAll('.acara-slide'));
-            const prev = document.querySelector('.acara-prev');
-            const next = document.querySelector('.acara-next');
-            let index = 0;
-            track.style.transition = 'transform 0.45s ease';
-
-            function update() {
-                track.style.transform = `translateX(-${index * 100}%)`;
-                if (prev) prev.disabled = index === 0;
-                if (next) next.disabled = index === slides.length - 1;
-            }
-
-            if (prev) prev.addEventListener('click', function() { index = Math.max(0, index - 1); update(); });
-            if (next) next.addEventListener('click', function() { index = Math.min(slides.length - 1, index + 1); update(); });
-
-            // keyboard
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'ArrowLeft') { index = Math.max(0, index - 1); update(); }
-                if (e.key === 'ArrowRight') { index = Math.min(slides.length - 1, index + 1); update(); }
-            });
-
-            // simple swipe for slider
-            let startX = 0;
-            track.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, { passive: true });
-            track.addEventListener('touchend', function(e){
-                const dx = e.changedTouches[0].clientX - startX;
-                if (Math.abs(dx) > 50) {
-                    if (dx > 0) index = Math.max(0, index - 1);
-                    else index = Math.min(slides.length - 1, index + 1);
-                    update();
-                }
-            }, { passive: true });
-
-            update();
-        }
-
         // Manual guest editing removed; destination only comes from URL.
 
         window.addEventListener('DOMContentLoaded', function() {
             initGuestDestination();
             initGallerySwipe();
-            initAcaraSlider();
         });
 
         const countdownInterval = setInterval(function() {
