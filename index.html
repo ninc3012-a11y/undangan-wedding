@@ -104,19 +104,20 @@
 
         .guest-label {
             font-size: 0.82rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
+            letter-spacing: 1px;
             color: #7d6245;
             margin-bottom: 10px;
         }
 
         .guest-display {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(1.05rem, 3.6vw, 1.9rem);
+            font-size: clamp(1rem, 3.2vw, 1.75rem);
             font-weight: 600;
             margin-bottom: 6px;
             color: #3d2f25;
-            line-height: 1.2;
+            line-height: 1.35;
+            white-space: pre-wrap;
+            word-break: break-word;
         }
 
         .guest-input {
@@ -1446,8 +1447,11 @@
             try {
                 dest = decodeURIComponent(dest.replace(/\+/g, ' '));
             } catch (e) {}
-            // convert dashes/underscores to spaces for nicer display
-            dest = dest.replace(/[-_]+/g, ' ').trim();
+            // preserve deliberate separator hyphens, but normalize slug-style hyphens/underscores into spaces
+            dest = dest.replace(/_+/g, ' ');
+            dest = dest.replace(/([A-Za-z0-9])-(?=[A-Za-z0-9])/g, '$1 ');
+            dest = dest.replace(/\s*-\s*/g, ' - ');
+            dest = dest.replace(/\s+/g, ' ').trim();
             return dest;
         }
 
