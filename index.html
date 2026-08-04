@@ -117,8 +117,8 @@
             margin-bottom: 6px;
             color: #3d2f25;
             line-height: 1.35;
-            white-space: pre-wrap;
-            word-break: break-word;
+            white-space: pre-wrap; /* KUNCI UTAMA: Agar baris baru (\n) berfungsi */
+            word-break: break-word; /* KUNCI UTAMA: Agar teks panjang tidak meluber */
             text-align: center;
             padding: 6px 10px;
         }
@@ -1430,58 +1430,54 @@
 
         function getUrlDestination() {
             const params = new URLSearchParams(window.location.search);
-            let dest = params.get('tujuan') || params.get('dest') || '';
+            // Membaca dari ?to= atau ?tujuan= atau ?dest=
+            let dest = params.get('to') || params.get('tujuan') || params.get('dest') || '';
 
-            // Try hash (#...) next
+            // Jika kosong, coba baca dari hash (#...)
             if (!dest) {
                 const hash = (window.location.hash || '').replace(/^#/, '');
                 if (hash) dest = hash;
             }
 
-            // Finally try pathname last segment (e.g. /nama-tamu)
-            if (!dest) {
-                const parts = window.location.pathname.split('/').filter(Boolean);
-                const last = parts.length ? parts[parts.length - 1] : '';
-                // ignore common filenames
-                if (last && !last.includes('.')) dest = last;
-            }
-
             if (!dest) return '';
+
             try {
                 dest = decodeURIComponent(dest.replace(/\+/g, ' '));
             } catch (e) {}
-            // convert underscores to spaces
-            dest = dest.replace(/_+/g, ' ');
-            // normalize ampersand separators and split multiple recipients into groups
-            dest = dest.replace(/\s*&\s*/g, ' & ');
-            const groups = dest.split(' & ').map(g => g.trim()).filter(Boolean);
-            if (groups.length > 1) {
-                // separate multiple families with an extra blank line for clearer spacing
-                dest = groups.join('\n\n');
-            } else {
-                dest = dest.trim();
-            }
-            // normalize spaces around single dash separators (family - name)
-            dest = dest.replace(/\s*-\s*/g, ' - ');
-            dest = dest.replace(/\s+/g, ' ').trim();
-            return dest;
-        }
 
-        function setGuestDestination(value) {
-            const guestName = document.getElementById('guest-name');
-            if (!guestName) return;
-            const text = (value || '').toString().trim() || 'Nama Tamu Undangan';
-            guestName.textContent = text;
-            // mark whether destination was provided (keeps flag for future logic)
-            destinationLocked = !!(value && value.toString().trim());
-        }
+            // 1. Ubah underscore (_) menjadi spasi biasa
+                dest = dest.replace(/_+/g, ' ');
 
-        function initGuestDestination() {
-            const destination = getUrlDestination();
-            if (destination) {
-                setGuestDestination(destination);
+                // 2. Jika ada simbol '&', otomatis buat turun ke baris baru
+                dest = dest.replace(/\s*&\s*/g, '\n& ');
+
+                return dest.trim();
             }
-        }
+
+            function setGuestDestination(value) {
+                const guestDisplay = document.getElementById('guest-name');
+                if (!guestDisplay) return;
+                
+                const text = (value || '').toString().trim() || 'Nama Tamu Undangan';
+                
+                // Gunakan innerText agar tanda \n dirender sebagai Enter
+                guestDisplay.innerText = text;
+            }
+
+            function initGuestDestination() {
+                const destination = getUrlDestination();
+                if (destination) {
+                    setGuestDestination(destination);
+                }
+            }
+
+            // Jalankan otomatis begitu halaman dimuat
+            window.addEventListener('DOMContentLoaded', function() {
+                initGuestDestination();
+                if (typeof initGallerySwipe === 'function') {
+                    initGallerySwipe();
+                }
+            });
 
         const galleryImages = [
             { src: 'assets/dua.JPG', caption: 'rana & dinda' },
