@@ -118,6 +118,8 @@
             line-height: 1.35;
             white-space: pre-wrap;
             word-break: break-word;
+            text-align: center;
+            padding: 6px 10px;
         }
 
         .guest-input {
@@ -1447,9 +1449,18 @@
             try {
                 dest = decodeURIComponent(dest.replace(/\+/g, ' '));
             } catch (e) {}
-            // preserve deliberate separator hyphens, but normalize slug-style hyphens/underscores into spaces
+            // convert underscores to spaces
             dest = dest.replace(/_+/g, ' ');
-            dest = dest.replace(/([A-Za-z0-9])-(?=[A-Za-z0-9])/g, '$1 ');
+            // normalize ampersand separators and split multiple recipients into groups
+            dest = dest.replace(/\s*&\s*/g, ' & ');
+            const groups = dest.split(' & ').map(g => g.trim()).filter(Boolean);
+            if (groups.length > 1) {
+                // separate multiple families with an extra blank line for clearer spacing
+                dest = groups.join('\n\n');
+            } else {
+                dest = dest.trim();
+            }
+            // normalize spaces around single dash separators (family - name)
             dest = dest.replace(/\s*-\s*/g, ' - ');
             dest = dest.replace(/\s+/g, ' ').trim();
             return dest;
